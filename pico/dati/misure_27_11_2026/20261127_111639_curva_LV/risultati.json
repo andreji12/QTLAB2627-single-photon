@@ -1,0 +1,39 @@
+{
+  "asse_x": "programmata",
+  "unita": "V",
+  "frazione": [
+    0.2,
+    0.8
+  ],
+  "risultati": {
+    "salita": {
+      "soglia": 1.3182813606727208,
+      "err_stat": 0.0009527434905290878,
+      "err_sist": 0.0021173261222213746,
+      "pendenza": 60.68699527968241,
+      "err_pendenza": 2.6175302815016623,
+      "chi2": 4.270804292973924,
+      "ndf": 32,
+      "p_value": 0.9999999987936447,
+      "n_punti": 34,
+      "metodo": "LeastSquares"
+    },
+    "discesa": {
+      "soglia": 1.3215877378140657,
+      "err_stat": 0.0006468066551778102,
+      "err_sist": 0.00012167559716380616,
+      "pendenza": 66.10138328568797,
+      "err_pendenza": 2.0478939129772153,
+      "chi2": 0.4216477867437357,
+      "ndf": 30,
+      "p_value": 1.0,
+      "n_punti": 32,
+      "metodo": "LeastSquares"
+    },
+    "salita_contro_discesa": {
+      "T": 2.871228060548799,
+      "p_value": 0.004088804167537527,
+      "compatibili": false
+    }
+  }
+}
