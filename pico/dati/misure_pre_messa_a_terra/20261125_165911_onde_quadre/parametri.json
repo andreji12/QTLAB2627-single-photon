@@ -1,0 +1,45 @@
+{
+  "SIMULA": false,
+  "FREQUENZE": [
+    10000.0
+  ],
+  "DUTY_CYCLE": [
+    99.98
+  ],
+  "AMPIEZZA_VPP": [
+    1.8
+  ],
+  "OFFSET": [
+    null
+  ],
+  "DURATE": [
+    1e-06,
+    5e-07,
+    2e-07,
+    1e-07,
+    7e-08,
+    5e-08,
+    4e-08,
+    3e-08,
+    2.5e-08,
+    2e-08,
+    1.5e-08,
+    1e-08
+  ],
+  "SOLO_NEGATIVA": true,
+  "USA_B": false,
+  "RANGE_A": "PS5000A_200MV",
+  "SOGLIA_TRIGGER_A": 0.01,
+  "DIREZIONE_TRIGGER_A": "rising",
+  "V_LIMITE_B": 1.5,
+  "TIMEOUT_TRIGGER": 3.0,
+  "AUTO_TRIGGER_MS": 0,
+  "N_CATTURE": 500,
+  "BIT": 12,
+  "DT_MIN": 4e-09,
+  "PUNTI_PER_IMPULSO": 200,
+  "N_MARGINE": 250,
+  "T_ASSESTAMENTO": 0.5,
+  "MOSTRA_DAL_VIVO": true,
+  "N_TRACCE_VISTE": 20
+}

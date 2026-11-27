@@ -1,0 +1,7 @@
+numpy
+scipy
+matplotlib
+pandas
+iminuit
+uncertainties
+picosdk    # serve anche il driver PicoSDK (picotech.com); su Windows ps5000a.dll e picoipp.dll in pico/
