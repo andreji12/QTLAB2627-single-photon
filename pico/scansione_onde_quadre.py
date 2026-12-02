@@ -1,3 +1,4 @@
+#py -m venv C:\Users\kid\Desktop\lab26_27\collegamento_github
 #!/usr/bin/env python3
 """
 scansione_onde_quadre.py -- Lab QT: catena completa generatore -> laser -> fotodiodo. Impulsi a frequenza fissa,
@@ -27,13 +28,19 @@ SIMULA = False
 
 # --- generatore ---
 FREQUENZA = 10e3                        # Hz: fissa, cambia solo la durata (duty cycle = durata x FREQUENZA)
-AMPIEZZE_VPP = [1.320, 1.330, 1.340]    # V programmati: impulso a -A, riposo a 0 V. 27/11 (impulsi 1 us): luce da
-                                        # ~1.315 V, A satura da ~1.358 V -> restare tra i due (A saturo = misura inutile)
-DURATE = np.array([1000, 600, 500, 400, 300, 250, 200, 150, 100, 80, 70, 50]) * 1e-9   # s, multipli di 5 ns
+A_min = 1.37
+A_max = 1.9
+step_A = 0.010
+AMPIEZZE_VPP = np.arange(A_min, A_max + step_A, step_A)    # V programmati: impulso a -A, riposo a 0 V. 27/11 (impulsi 1 us): luce da
+                                                       # ~1.315 V, A satura da ~1.358 V -> restare tra i due (A saturo = misura inutile)
+t_min = 50e-9
+t_max = 500e-9
+step_t = 50e-9
+DURATE = np.arange(t_min, t_max + step_t, step_t)   # s, multipli di 5 ns
 N_RIPETIZIONI = 3                       # giri completi: l'errore di ogni punto viene dalla dispersione tra i giri
 
 # --- canali e trigger ---
-USA_B = True                            # True: B sul T all'uscita del generatore, trigger sull'impulso elettrico
+USA_B = False                            # True: B sul T all'uscita del generatore, trigger sull'impulso elettrico
 FRAZIONE_TRIGGER_B = 0.25               # trigger quando B arriva a questa frazione della tensione programmata
 SOGLIA_TRIGGER_A = -0.15                # V, solo con USA_B = False: trigger sulla luce (rumore ~13 mV rms)
 DIREZIONE_TRIGGER_A = "falling"         # impulso di luce negativo

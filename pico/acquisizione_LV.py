@@ -24,9 +24,9 @@ SIMULA = False              # True: niente strumento, dati finti (scope_finto.py
 MODALITA = "curva"          # "curva" oppure "stabilita"
 
 # --- scansione (MODALITA = "curva") ---
-V_INIZIO = -1.30           # V programmati, primo punto: il MENO negativo (laser spento)
-V_FINE = -1.400            # V programmati, ultimo punto: il piu' negativo
-PASSO = 0.001               # V
+V_INIZIO = -1.10           # V programmati, primo punto: il MENO negativo (laser spento)
+V_FINE = -1.700            # V programmati, ultimo punto: il piu' negativo
+PASSO = 0.05               # V
 SEGMENTI = None             # oppure [(da, a, passo), ...] per passi diversi in tratti diversi, es.
                             # [(-1.20, -1.30, 0.01), (-1.30, -1.42, 0.002), (-1.42, -1.80, 0.01)]
                             # se non e' None, V_INIZIO, V_FINE e PASSO vengono ignorati
@@ -52,7 +52,7 @@ DT = 100e-6                 # s tra due campioni: 2000 x 100 us = 200 ms = 10 pe
 RANGE_A = "PS5000A_5V"      # fondo scala del canale A
 
 # --- canale B (FACOLTATIVO: T BNC all'ingresso del laser) e sicurezza ---
-USA_B = False               # True solo se il canale B e' collegato al T sul laser
+USA_B = True               # True solo se il canale B e' collegato al T sul laser
 V_LIMITE = 2.0              # |V| programmato massimo
 V_LIMITE_B = 2.0            # con B: |V| massimo sul laser
 I_LIMITE = 25e-3            # con B: corrente massima stimata, A (datasheet: 28 mA assoluti)
@@ -305,7 +305,7 @@ def vfd_misurato(righe):
 def grafico_curva(righe):
     """Ogni misura e' un punto: nessuna media, nessuna linea. Colore = verso, x nere = A saturo."""
     v = np.array([r["V_prog"] for r in righe])
-    a = vfd_misurato(righe)
+    a = abs(vfd_misurato(righe))
     verso = np.array([r["verso"] for r in righe])
     saturi = np.array([r["sat_A"] for r in righe])
     fig, ax = plt.subplots(figsize=(9, 5.5))
